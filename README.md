@@ -4,17 +4,17 @@ Compteur de passages sans contact. Un capteur de distance VL53L5CX observe une z
 
 Mini-projet d'électronique de 1re année à l'ENSEA, réalisé à trois de février à mai 2026 et encadré par M. Laurent Monchal.
 
-!\[Compteur affiché dans Tera Term](docs/images/demo-tera-term.jpg)
+![Compteur affiché dans Tera Term](docs/images/demo-tera-term.jpg)
 
 *Essai sur Nucleo : 3 passages dans chaque sens, donc un compteur global à 0.*
 
 ## Équipe
 
-* Maxime BAKARY-GANDO
-* Matthias DOUHAIRET
-* Rami JOUINI
+- Maxime BAKARY-GANDO
+- Matthias DOUHAIRET
+- Rami JOUINI
 
-**Ma contribution (Rami JOUINI) :** logiciel embarqué en C avec la calibration, la détection directionnelle et l'affichage série et aide à la conception du pcb sur kikad.
+**Ma contribution (Rami JOUINI) :** logiciel embarqué en C (calibration, détection directionnelle et affichage série) et aide à la conception du PCB sous KiCad.
 
 ## Fonctionnement
 
@@ -22,13 +22,13 @@ Le capteur mesure une grille de 4×4 distances, à une fréquence réglée sur 1
 
 ```mermaid
 stateDiagram-v2
-    \\\[\\\*] --> REPOS
-    REPOS --> VENANT\\\_DE\\\_GAUCHE : gauche détectée en premier
-    REPOS --> VENANT\\\_DE\\\_DROITE : droite détectée en premier
-    VENANT\\\_DE\\\_GAUCHE --> REPOS : les deux côtés vus, +1
-    VENANT\\\_DE\\\_DROITE --> REPOS : les deux côtés vus, −1
-    VENANT\\\_DE\\\_GAUCHE --> REPOS : un seul côté vu, ignoré
-    VENANT\\\_DE\\\_DROITE --> REPOS : un seul côté vu, ignoré
+    [*] --> REPOS
+    REPOS --> VENANT_DE_GAUCHE : gauche détectée en premier
+    REPOS --> VENANT_DE_DROITE : droite détectée en premier
+    VENANT_DE_GAUCHE --> REPOS : les deux côtés vus, +1
+    VENANT_DE_DROITE --> REPOS : les deux côtés vus, −1
+    VENANT_DE_GAUCHE --> REPOS : un seul côté vu, ignoré
+    VENANT_DE_DROITE --> REPOS : un seul côté vu, ignoré
 ```
 
 Le passage est validé après 3 mesures de suite sans détection.
@@ -44,23 +44,23 @@ Pendant l'essai ci-dessus : référence 1569 mm, bruit 81 mm, marge 181 mm, donc
 
 ## Matériel de la démo
 
-|Élément|Référence|
-|-|-|
-|Carte|Nucleo-L476RG|
-|Capteur ToF|VL53L5CX, shield 53L5A1 (I²C)|
-|Bouton de calibration|B1 (PC13)|
-|LED de détection|LD2|
-|Affichage|Port série 115200 bauds (Tera Term)|
+| Élément | Référence |
+|---|---|
+| Carte | Nucleo-L476RG |
+| Capteur ToF | VL53L5CX, shield 53L5A1 (I²C) |
+| Bouton de calibration | B1 (PC13) |
+| LED de détection | LD2 |
+| Affichage | Port série 115200 bauds (Tera Term) |
 
 ## Carte électronique
 
 Le groupe a aussi conçu une carte autonome sous KiCad, en 2 couches et de 100 × 62,5 mm. Elle regroupe un STM32G431K8T6, une EEPROM M24M01, un régulateur 3,3 V et des connecteurs pour le capteur et un écran OLED.
 
-!\[Rendu 3D du PCB](docs/images/pcb-3d.png)
+![Rendu 3D du PCB](docs/images/pcb-3d.png)
 
-|Schéma|Routage|
-|-|-|
-|!\[Schéma](docs/images/schema-kicad.png)|!\[Routage](docs/images/pcb-routage.png)|
+| Schéma | Routage |
+|---|---|
+| ![Schéma](docs/images/schema-kicad.png) | ![Routage](docs/images/pcb-routage.png) |
 
 *Ces images montrent une version de travail, pas la version finale envoyée en fabrication.*
 
@@ -78,21 +78,20 @@ Touches : `s` affiche le signal et la lumière ambiante, `c` efface l'écran.
 
 ```
 firmware/               projet STM32CubeIDE
-  TOF/App/app\\\_tof.c     code principal du compteur
+  TOF/App/app_tof.c     code principal du compteur
   Drivers/              bibliothèques ST
 docs/                   schéma, images et stratégie de tests
 ```
 
 ## Limites et améliorations
 
-* La démo tourne sur la Nucleo. La carte fabriquée n'a pas pu être programmée à cause d'une erreur sur la liaison SWD.
-* L'écran OLED et l'EEPROM ne sont pas gérés par le code de ce dépôt. Le compteur repart de zéro à chaque redémarrage.
-* Les essais sont peu nombreux : 3 passages dans chaque sens.
-* Deux personnes qui passent en même temps peuvent être comptées comme une seule.
+- La démo tourne sur la Nucleo. La carte fabriquée n'a pas pu être programmée à cause d'une erreur sur la liaison SWD.
+- L'écran OLED et l'EEPROM ne sont pas gérés par le code de ce dépôt. Le compteur repart de zéro à chaque redémarrage.
+- Les essais sont peu nombreux : 3 passages dans chaque sens.
+- Deux personnes qui passent en même temps peuvent être comptées comme une seule.
 
 La méthode prévue pour valider la carte est décrite dans la [stratégie de tests](docs/strategie-de-tests.pdf).
 
 ## Crédits
 
 Le projet part de l'exemple *53L5A1 Simple Ranging* du pack X-CUBE-TOF1 3.4.3 de STMicroelectronics. Les fichiers de ST gardent leurs licences d'origine, présentes dans `firmware/Drivers`.
-
