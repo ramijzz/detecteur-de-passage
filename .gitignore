@@ -1,0 +1,18 @@
+# Fichiers générés par STM32CubeIDE
+Debug/
+Release/
+.metadata/
+.settings/
+*.launch
+*.o
+*.elf
+*.map
+*.list
+
+# Sauvegardes KiCad
+*-backups/
+*.kicad_prl
+
+# Système
+.DS_Store
+Thumbs.db
